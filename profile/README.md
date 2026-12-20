@@ -1,4 +1,4 @@
-![OpenVCP — Open Virtual Compute Platform, feito no Brasil](https://raw.githubusercontent.com/OpenVCP/.github/main/profile/assets/openvcp.png)
+![OpenVCP: Open Virtual Compute Platform, feito no Brasil](https://raw.githubusercontent.com/OpenVCP/.github/main/profile/assets/openvcp.png)
 
 # Virtualização brasileira para quem opera a própria infraestrutura
 
@@ -27,7 +27,7 @@ A **ovc** é a CLI interna do OpenVCP e do OpenVCP Backup. O perfil Observabilit
 
 ### Infraestrutura hiperconvergente
 
-A [arquitetura HCI planejada](https://github.com/OpenVCP/.github/blob/main/ROADMAP.md#6-openvcp-hci--infraestrutura-hiperconvergente) integra armazenamento distribuído (SDS) e redes definidas por software (SDN) ao OpenVCP. A camada de armazenamento também servirá ao Backup, com domínio de recuperação independente. O plano começa pela descoberta de discos e interfaces locais e avança para Ceph e redes distribuídas com Open vSwitch e OVN.
+A [arquitetura HCI planejada](https://github.com/OpenVCP/.github/blob/main/ROADMAP.md#6-openvcp-hci-infraestrutura-hiperconvergente) integra armazenamento distribuído (SDS) e redes definidas por software (SDN) ao OpenVCP. A camada de armazenamento também servirá ao Backup, com domínio de recuperação independente. O plano começa pela descoberta de discos e interfaces locais e avança para Ceph e redes distribuídas com Open vSwitch e OVN.
 
 ## Primeiro marco
 

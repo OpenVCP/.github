@@ -43,7 +43,7 @@ Entregar um appliance independente para cópias locais e em armazenamento compat
 
 Coletar telemetria via OpenTelemetry e integrar VictoriaMetrics, Loki, Tempo e Grafana. Simular uma indisponibilidade controlada e verificar se o operador consegue correlacionar alerta, métricas, logs e traces da mesma operação.
 
-## 6. OpenVCP HCI — infraestrutura hiperconvergente
+## 6. OpenVCP HCI: infraestrutura hiperconvergente
 
 **Em desenvolvimento.** O projeto reúne computação, armazenamento definido por software (OpenVCP SDS) e redes definidas por software (OpenVCP SDN) no mesmo appliance. O operador usará a console web, a API e a CLI interna `ovc`. SDS e SDN são subsistemas nativos. A implantação continua com três produtos independentes sobre OpenVCP OS e OpenVCP Kernel, Linux LTS personalizado para x86_64, e passa a prever o OpenCCP como quarto produto planejado na seção 8.
 
@@ -283,7 +283,7 @@ Sugestão de planejamento. Confirmar endereçamento, trunks, MTU, isolamento, re
 
 Remover Java e Incus por módulo após comprovar paridade com testes de contrato, regressão, migração e recuperação. Publicar instruções reproduzíveis, inventário de componentes, verificações de segurança e artefatos assinados.
 
-## 8. OpenCCP — Open Cloud Computing Platform
+## 8. OpenCCP: Open Cloud Computing Platform
 
 **Planejado.** Quarto appliance independente do ecossistema, dedicado à camada de cloud, multi-tenancy e recursos: Cloud Computing, Multi-Tenancy e IaaS. O repositório é [OpenVCP/openccp](https://github.com/OpenVCP/openccp), inicializado com [README](https://github.com/OpenVCP/openccp/blob/main/README.md) e [ROADMAP próprios](https://github.com/OpenVCP/openccp/blob/main/ROADMAP.md). A implantação passa a prever quatro produtos independentes sobre OpenVCP OS e OpenVCP Kernel, com a mesma regra do ecossistema: Alpine Linux endurecido, `ovc` como CLI interna e VCPUI como interface de terminal.
 
@@ -307,8 +307,8 @@ As tabelas especificam o escopo pretendido. A disponibilidade depende de impleme
 Cloud Provider             (ovc provider)
  └─ Region                 (ovc region)
      └─ Availability Zone  (ovc zone)
-         └─ Provider VDC   (ovc pvdc) — agrega recursos de múltiplos clusters compatíveis
-             └─ Virtual Datacenter (ovc vdc) — pertence a uma organização (tenant)
+         └─ Provider VDC   (ovc pvdc): agrega recursos de múltiplos clusters compatíveis
+             └─ Virtual Datacenter (ovc vdc): pertence a uma organização (tenant)
 ```
 
 A hierarquia representa o modelo lógico de alocação. Uma organização poderá possuir diversos VDCs. O OpenCCP descobre nos clusters cadastrados CPU, memória, armazenamento, redes, GPUs e capacidade de alta disponibilidade. Os 39 namespaces da OVC no OpenCCP (`ovc ccp`, `provider`, `org`, `pvdc`, `vdc`, `pool`, `quota`, `iam`, `role`, `policy`, `mc`, `ct`, `net`, `st`, `meter`, `billing`, `plan`, `task`, `ev`, `audit` e demais) ficam na raiz da CLI, no padrão do OpenVCP, sem duplicar comandos existentes.
