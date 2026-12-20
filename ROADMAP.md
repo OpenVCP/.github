@@ -12,8 +12,9 @@
 - [x] Consultar o monitor de uma máquina emulada e o estado de uma definição LXC parada pela CLI.
 - [x] Compilar o kernel 6.18.68-openvcp, iniciar o appliance em emulação e conferir a versão dos módulos Intel, AMD e de rede no pacote.
 - [x] Iniciar o appliance com aceleração KVM real no host de laboratório, confirmada pelo monitor QMP antes da execução da vCPU.
-- [ ] Validar os módulos em uso dentro do appliance e iniciar uma carga com KVM aninhado.
-- [ ] Criar, iniciar e parar um contêiner não privilegiado via liblxc e uma máquina virtual com KVM. Conferir limites, rede, armazenamento e métricas reais.
+- [x] Iniciar uma segunda instância do OpenVCP com KVM aninhado, consultar seu estado pela CLI e verificar o boot completo.
+- [x] Iniciar e parar um contêiner LXC não privilegiado em memória e verificar limites de CPU, memória e processos.
+- [ ] Integrar criação e ciclo de vida das cargas ao Engine, Manager e CLI com autorização e auditoria. Validar rede, armazenamento persistente e métricas por carga.
 
 ### Instalação persistente
 
