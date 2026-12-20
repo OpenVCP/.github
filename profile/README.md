@@ -25,4 +25,4 @@ O diagrama mostra a arquitetura planejada. No modo independente, o mesmo servido
 
 ## Primeiro marco
 
-Estamos validando o **appliance OpenVCP em um único servidor**. O appliance já inicia em memória com o kernel 6.18.68-openvcp em ambiente de emulação. A instalação persistente e o ciclo de vida das cargas em hardware com virtualização ainda estão em desenvolvimento.
+Estamos validando o **appliance OpenVCP em um único servidor**. O appliance já inicia em memória com o kernel 6.18.68-openvcp com aceleração KVM confirmada no servidor de laboratório. A instalação persistente e o ciclo de vida das cargas em hardware com virtualização ainda estão em desenvolvimento.

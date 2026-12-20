@@ -11,7 +11,8 @@
 - [x] Iniciar em memória com kernel Alpine de referência e verificar PostgreSQL, Manager, console web e `ovc health`.
 - [x] Consultar o monitor de uma máquina emulada e o estado de uma definição LXC parada pela CLI.
 - [x] Compilar o kernel 6.18.68-openvcp, iniciar o appliance em emulação e conferir a versão dos módulos Intel, AMD e de rede no pacote.
-- [ ] Validar aceleração KVM em infraestrutura autorizada e testar os módulos em uso.
+- [x] Iniciar o appliance com aceleração KVM real no host de laboratório, confirmada pelo monitor QMP antes da execução da vCPU.
+- [ ] Validar os módulos em uso dentro do appliance e iniciar uma carga com KVM aninhado.
 - [ ] Criar, iniciar e parar um contêiner não privilegiado via liblxc e uma máquina virtual com KVM. Conferir limites, rede, armazenamento e métricas reais.
 
 ### Instalação persistente
