@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 336" width="1200" height="336" role="img" aria-labelledby="title">
+<title id="title">OpenVCP — Open Virtual Compute Platform · Brasil</title>
+<defs>
+<radialGradient id="sky" cx="80%" cy="50%" r="60%"><stop stop-color="#463460"/><stop offset="1" stop-color="#17151D"/></radialGradient>
+<linearGradient id="lid" x2="1" y2="1"><stop stop-color="#D7C1F7"/><stop offset="1" stop-color="#9676C5"/></linearGradient>
+<pattern id="grid" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 40 0 80 20 40 40Z" fill="none" stroke="#C3A6F1" opacity=".13"/></pattern>
+<g id="node" stroke="#C3A6F1" stroke-linejoin="round" stroke-width="2">
+<path fill="#362D44" d="M-142 0 0-71 142 0V24L0 95-142 24Z"/>
+<path fill="#79629B" d="M-142 0 0 71V95L-142 24Z"/>
+<path fill="currentColor" d="M-142 0 0-71 142 0 0 71Z"/>
+<path stroke="#75C9A0" stroke-width="6" d="M100 34l24-12"/>
+</g>
+</defs>
+<rect width="1200" height="336" rx="20" fill="url(#sky)"/>
+<path fill="url(#grid)" d="M520 0H1200V336H520Z"/>
+<g transform="translate(918 112)">
+<use href="#node" y="110" color="#24212C"/><use href="#node" y="55" color="#362D44"/><use href="#node" color="#9676C5"/>
+<path fill="url(#lid)" d="M-142 0 0-71 142 0 0 71Z"/>
+<path fill="#24212C" fill-rule="evenodd" d="M-80 0 0-40 80 0 0 40ZM-39 0 0-19 39 0 0 19Z"/>
+</g>
+<g font-family="DejaVu Sans, sans-serif" fill="#F4EFFA">
+<g transform="translate(70 68)"><rect width="48" height="32" rx="4" fill="#75C9A0"/><path fill="#E8BD75" d="M4 16 24 3 44 16 24 29Z"/><circle cx="24" cy="16" r="8" fill="#362D44"/></g>
+<text x="136" y="92" font-size="21" letter-spacing="5" fill="#C3A6F1">FEITO NO BRASIL</text>
+<text x="62" y="202" font-size="104" font-weight="bold" letter-spacing="-5">Open<tspan fill="#C3A6F1">VCP</tspan></text>
+<text x="70" y="259" font-size="30" fill="#B9AFCA">Open Virtual Compute Platform</text>
+</g></svg>
