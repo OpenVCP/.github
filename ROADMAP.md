@@ -28,7 +28,7 @@
 
 ## 2. Administração e automação
 
-Entregar paridade entre console, API e CLI nas operações essenciais. Validar a CLI em Linux, macOS e Windows e testar o provedor Terraform com criação, leitura, atualização e remoção em laboratório. A etapa termina quando uma operação autorizada deixa registro auditável e a repetição da mesma solicitação não duplica recursos.
+Entregar paridade entre console, API e CLI nas operações essenciais. Manter a CLI exclusivamente nos appliances OpenVCP e OpenVCP Backup, com comandos específicos para cada produto e testar o provedor Terraform com criação, leitura, atualização e remoção em laboratório. A etapa termina quando uma operação autorizada deixa registro auditável e a repetição da mesma solicitação não duplica recursos.
 
 ## 3. Cluster de computação
 

@@ -19,7 +19,7 @@ O diagrama mostra a arquitetura planejada. No modo independente, o mesmo servido
 | Produto | Objetivo |
 | --- | --- |
 | **OpenVCP** | Operar máquinas virtuais, contêineres de sistema, redes e armazenamento em um appliance Alpine Linux. |
-| **OpenVCP CLI** | Administrar a plataforma pelo terminal com `ovc` e automatizar tarefas. |
+| **OpenVCP CLI** | Terminal interno dos appliances OpenVCP e OpenVCP Backup. No OpenVCP, use `ovc mc` para máquinas e `ovc ct` para contêineres. |
 | **OpenVCP Backup** | Proteger e restaurar cargas em um appliance independente, com políticas definidas no Manager. |
 | **OpenVCP Observability** | Reunir métricas, logs, traces e alertas do Manager e dos nós em um appliance dedicado. |
 
