@@ -1,4 +1,4 @@
-![OpenVCP — Open Virtual Compute Platform, feito no Brasil](https://raw.githubusercontent.com/OpenVCP/.github/main/profile/assets/openvcp.svg)
+![OpenVCP — Open Virtual Compute Platform, feito no Brasil](https://raw.githubusercontent.com/OpenVCP/.github/main/profile/assets/openvcp.png)
 
 # Virtualização brasileira para quem opera a própria infraestrutura
 
