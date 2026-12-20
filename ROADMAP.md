@@ -285,9 +285,9 @@ Remover Java e Incus por módulo após comprovar paridade com testes de contrato
 
 ## 8. OpenCCP — Open Cloud Computing Platform
 
-**Planejado.** Quarto appliance independente do ecossistema, dedicado à camada de cloud, multi-tenancy e recursos: Cloud Computing, Multi-Tenancy e IaaS. O repositório reservado é [OpenVCP/openccp](https://github.com/OpenVCP/openccp). A implantação passa a prever quatro produtos independentes sobre OpenVCP OS e OpenVCP Kernel, com a mesma regra do ecossistema: Alpine Linux endurecido, `ovc` como CLI interna e VCPUI como interface de terminal.
+**Planejado.** Quarto appliance independente do ecossistema, dedicado à camada de cloud, multi-tenancy e recursos: Cloud Computing, Multi-Tenancy e IaaS. O repositório é [OpenVCP/openccp](https://github.com/OpenVCP/openccp), inicializado com [README](https://github.com/OpenVCP/openccp/blob/main/README.md) e [ROADMAP próprios](https://github.com/OpenVCP/openccp/blob/main/ROADMAP.md). A implantação passa a prever quatro produtos independentes sobre OpenVCP OS e OpenVCP Kernel, com a mesma regra do ecossistema: Alpine Linux endurecido, `ovc` como CLI interna e VCPUI como interface de terminal.
 
-Somente o OpenCCP expõe cloud e multi-tenancy. OpenVCP, OpenVCP Backup e OpenVCP Observability permanecem sem modelo de tenants. O OpenCCP não substitui a camada de computação: ele a consome por contrato definido com o Manager e o Engine, e oferece catálogo, quotas, recursos e self-service por tenant. A CLI ganha um perfil próprio, com recusa por padrão para perfis desconhecidos.
+Somente o OpenCCP expõe cloud e multi-tenancy. OpenVCP, OpenVCP Backup e OpenVCP Observability permanecem sem modelo de tenants. O OpenCCP não executa diretamente as máquinas virtuais dos clientes e não substitui a camada de computação: ele consome as APIs dos demais appliances por contrato definido com o Manager e o Engine, gerenciando a distribuição, a disponibilidade, a comercialização e o isolamento dos recursos, e oferece catálogo, quotas, recursos e self-service por tenant. A identificação usa `/etc/os-release` com `ID=openccp` e a CLI carrega apenas o perfil compatível, com recusa por padrão para perfis desconhecidos.
 
 ### 8.1. Escopo pretendido
 
@@ -301,7 +301,32 @@ As tabelas especificam o escopo pretendido. A disponibilidade depende de impleme
 | Recursos | Medição de uso, alocação e histórico por tenant |
 | Self-service | Console, API e `ovc` consumindo o mesmo contrato |
 
-### 8.2. Marcos
+### 8.2. Hierarquia de recursos
+
+```text
+Cloud Provider             (ovc provider)
+ └─ Region                 (ovc region)
+     └─ Availability Zone  (ovc zone)
+         └─ Provider VDC   (ovc pvdc) — agrega recursos de múltiplos clusters compatíveis
+             └─ Virtual Datacenter (ovc vdc) — pertence a uma organização (tenant)
+```
+
+A hierarquia representa o modelo lógico de alocação. Uma organização poderá possuir diversos VDCs. O OpenCCP descobre nos clusters cadastrados CPU, memória, armazenamento, redes, GPUs e capacidade de alta disponibilidade. Os 39 namespaces da OVC no OpenCCP (`ovc ccp`, `provider`, `org`, `pvdc`, `vdc`, `pool`, `quota`, `iam`, `role`, `policy`, `mc`, `ct`, `net`, `st`, `meter`, `billing`, `plan`, `task`, `ev`, `audit` e demais) ficam na raiz da CLI, no padrão do OpenVCP, sem duplicar comandos existentes.
+
+### 8.3. Versões planejadas
+
+| Versão | Nome | Escopo |
+| --- | --- | --- |
+| v0.1.0 | Cloud Foundation | Perfil OpenCCP, API, autenticação, clusters, organizações, PVDCs, VDCs e quotas |
+| v0.2.0 | Cloud Compute | Provisionamento de VMs, agendamento, imagens e políticas de recursos |
+| v0.3.0 | Cloud Networking | Redes isoladas, IPAM, Edge Gateway, firewall e NAT |
+| v0.4.0 | Cloud Services | Catálogos, backup, observabilidade e políticas de proteção |
+| v0.5.0 | Cloud Commerce | Metering, planos comerciais e faturamento |
+| v1.0.0 | Enterprise Cloud | Alta disponibilidade, federação, DR e validação de segurança e isolamento |
+
+Os dez papéis de RBAC com escopo de tenant (SUPER_ADMIN até READ_ONLY), os contratos de comando e os critérios de aceite detalhados estão no [ROADMAP do OpenCCP](https://github.com/OpenVCP/openccp/blob/main/ROADMAP.md).
+
+### 8.4. Marcos
 
 - [ ] Congelar o contrato de integração com o OpenVCP antes de expor qualquer recurso de tenant.
 - [ ] Modelo de tenants com autenticação, papéis e isolamento comprovado entre dois tenants.
@@ -309,7 +334,7 @@ As tabelas especificam o escopo pretendido. A disponibilidade depende de impleme
 - [ ] Quotas por tenant com recusa auditada ao exceder o limite.
 - [ ] Perfil `openccp` na CLI `ovc` e na VCPUI, negando por padrão comandos fora do perfil.
 
-### 8.3. Critérios de aceite
+### 8.5. Critérios de aceite
 
 - [ ] Dois tenants criam e isolam cargas sem sobreposição visível ou de recursos.
 - [ ] Revogação de acesso e esgotamento de quota impedem novas operações sem afetar as existentes.
