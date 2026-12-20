@@ -14,11 +14,14 @@
 - [x] Iniciar o appliance com aceleração KVM real no host de laboratório, confirmada pelo monitor QMP antes da execução da vCPU.
 - [x] Iniciar uma segunda instância do OpenVCP com KVM aninhado, consultar seu estado pela CLI e verificar o boot completo.
 - [x] Iniciar e parar um contêiner LXC não privilegiado em memória e verificar limites de CPU, memória e processos.
-- [ ] Integrar criação e ciclo de vida das cargas ao Engine, Manager e CLI com autorização e auditoria. Validar rede, armazenamento persistente e métricas por carga.
+- [x] Criar a definição de uma máquina pela CLI, iniciar, pausar e retomar pelo Engine Rust. Verificar pelo monitor o disco RAW apresentado via VirtIO.
+- [x] Registrar uma definição a partir de um rootfs preparado e controlar contêineres pela liblxc, inclusive desligamento normal, novo início e parada forçada.
+- [ ] Integrar o controle das cargas ao Manager e à console com autorização, tarefas idempotentes e auditoria. Validar rede, armazenamento persistente e métricas por carga.
 
 ### Instalação persistente
 
-- [ ] Após validar o motor nativo, produzir a ISO e o instalador com seleção explícita do disco e confirmação antes de gravar.
+- [x] Inicializar a ISO de diagnóstico em RAM via BIOS e UEFI em laboratório.
+- [ ] Produzir o instalador com seleção explícita do disco e confirmação antes de gravar.
 - [ ] Gerar identidade e credenciais na primeira inicialização. Iniciar serviços via OpenRC e aplicar migrações preservando os dados.
 - [ ] Reiniciar o servidor e conferir inventário, discos, configuração de rede, permissões e histórico de operações.
 - [ ] Validar atualização assinada e recuperação da versão anterior em ambiente de teste.
