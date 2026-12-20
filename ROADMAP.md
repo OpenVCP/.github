@@ -45,7 +45,7 @@ Coletar telemetria via OpenTelemetry e integrar VictoriaMetrics, Loki, Tempo e G
 
 ## 6. OpenVCP HCI — infraestrutura hiperconvergente
 
-**Em desenvolvimento.** O projeto reúne computação, armazenamento definido por software (OpenVCP SDS) e redes definidas por software (OpenVCP SDN) no mesmo appliance. O operador usará a console web, a API e a CLI interna `ovc`. SDS e SDN são subsistemas nativos. A implantação continua com três produtos independentes sobre OpenVCP OS e OpenVCP Kernel, Linux LTS personalizado para x86_64.
+**Em desenvolvimento.** O projeto reúne computação, armazenamento definido por software (OpenVCP SDS) e redes definidas por software (OpenVCP SDN) no mesmo appliance. O operador usará a console web, a API e a CLI interna `ovc`. SDS e SDN são subsistemas nativos. A implantação continua com três produtos independentes sobre OpenVCP OS e OpenVCP Kernel, Linux LTS personalizado para x86_64, e passa a prever o OpenCCP como quarto produto planejado na seção 8.
 
 As tabelas especificam o escopo pretendido. Os comandos são contratos de desenvolvimento. A disponibilidade depende de implementação, compatibilidade no Alpine, autorização e testes em cada perfil.
 
@@ -254,6 +254,7 @@ Sugestão de planejamento. Confirmar endereçamento, trunks, MTU, isolamento, re
 | OpenVCP | Appliance | Independente |
 | OpenVCP Backup | Appliance | Independente |
 | OpenVCP Observability | Appliance | Independente |
+| OpenCCP | Appliance | Independente |
 | OpenVCP OS | Base compartilhada | Todos os appliances |
 | OpenVCP Kernel | Kernel compartilhado | Todos os appliances |
 | OpenVCP Compute Engine | Motor nativo | OpenVCP |
@@ -281,5 +282,38 @@ Sugestão de planejamento. Confirmar endereçamento, trunks, MTU, isolamento, re
 ## 7. Transição e distribuição
 
 Remover Java e Incus por módulo após comprovar paridade com testes de contrato, regressão, migração e recuperação. Publicar instruções reproduzíveis, inventário de componentes, verificações de segurança e artefatos assinados.
+
+## 8. OpenCCP — Open Cloud Computing Platform
+
+**Planejado.** Quarto appliance independente do ecossistema, dedicado à camada de cloud, multi-tenancy e recursos: Cloud Computing, Multi-Tenancy e IaaS. O repositório reservado é [OpenVCP/openccp](https://github.com/OpenVCP/openccp). A implantação passa a prever quatro produtos independentes sobre OpenVCP OS e OpenVCP Kernel, com a mesma regra do ecossistema: Alpine Linux endurecido, `ovc` como CLI interna e VCPUI como interface de terminal.
+
+Somente o OpenCCP expõe cloud e multi-tenancy. OpenVCP, OpenVCP Backup e OpenVCP Observability permanecem sem modelo de tenants. O OpenCCP não substitui a camada de computação: ele a consome por contrato definido com o Manager e o Engine, e oferece catálogo, quotas, recursos e self-service por tenant. A CLI ganha um perfil próprio, com recusa por padrão para perfis desconhecidos.
+
+### 8.1. Escopo pretendido
+
+As tabelas especificam o escopo pretendido. A disponibilidade depende de implementação, autorização e testes em cada perfil.
+
+| Domínio | Responsabilidade |
+| --- | --- |
+| Tenants | Organizações, usuários, papéis e isolamento por tenant |
+| Catálogo | Ofertas de máquina, contêiner, disco, rede e imagem por tenant |
+| Quotas | Limites e reserva de CPU, memória, armazenamento e IPs por tenant |
+| Recursos | Medição de uso, alocação e histórico por tenant |
+| Self-service | Console, API e `ovc` consumindo o mesmo contrato |
+
+### 8.2. Marcos
+
+- [ ] Congelar o contrato de integração com o OpenVCP antes de expor qualquer recurso de tenant.
+- [ ] Modelo de tenants com autenticação, papéis e isolamento comprovado entre dois tenants.
+- [ ] Catálogo IaaS: criar, listar e remover máquinas, contêineres, discos e redes de um tenant sobre computação OpenVCP real.
+- [ ] Quotas por tenant com recusa auditada ao exceder o limite.
+- [ ] Perfil `openccp` na CLI `ovc` e na VCPUI, negando por padrão comandos fora do perfil.
+
+### 8.3. Critérios de aceite
+
+- [ ] Dois tenants criam e isolam cargas sem sobreposição visível ou de recursos.
+- [ ] Revogação de acesso e esgotamento de quota impedem novas operações sem afetar as existentes.
+- [ ] Toda operação autorizada deixa registro auditável e a repetição da mesma solicitação não duplica recursos.
+- [ ] A indisponibilidade de um nó de computação não vaza estado nem capacidade entre tenants.
 
 Os marcos indicam ordem de entrega. A integração de segurança, telemetria e automação acompanha cada etapa. Uma caixa marcada registra apenas o cenário testado.

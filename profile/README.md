@@ -14,15 +14,16 @@ Criado por [Ranlens Denck](https://github.com/rsdenck), o OpenVCP reúne máquin
 
 O diagrama mostra a arquitetura planejada. No modo independente, o mesmo servidor reúne a gestão e a execução das cargas. No cluster, o Manager se comunica com os nós de computação por gRPC com autenticação mútua. A console web, a CLI e o provedor Terraform oferecem formas de administrar a mesma infraestrutura.
 
-## Três appliances sobre o OpenVCP OS
+## Quatro appliances sobre o OpenVCP OS
 
 | Produto | Objetivo |
 | --- | --- |
 | **OpenVCP** | Operar máquinas virtuais, contêineres de sistema, redes e armazenamento em um appliance Alpine Linux. |
 | **OpenVCP Backup** | Proteger e restaurar cargas em um appliance independente, com políticas definidas no Manager. |
 | **OpenVCP Observability** | Reunir métricas, logs, traces e alertas do Manager e dos nós em um appliance dedicado. |
+| **OpenCCP** | Oferecer cloud, multi-tenancy e recursos (IaaS) como appliance dedicado, consumindo a computação do OpenVCP. |
 
-A **ovc** é a CLI interna do OpenVCP e do OpenVCP Backup. O perfil Observability e a interface de terminal VCPUI estão no roadmap. O provedor Terraform opera em estações externas.
+A **ovc** é a CLI interna do OpenVCP e do OpenVCP Backup. O perfil Observability, o [OpenCCP](https://github.com/OpenVCP/openccp) e a interface de terminal VCPUI estão no roadmap. O provedor Terraform opera em estações externas.
 
 ### Infraestrutura hiperconvergente
 
