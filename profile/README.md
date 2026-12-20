@@ -14,15 +14,20 @@ Criado por [Ranlens Denck](https://github.com/rsdenck), o OpenVCP reúne máquin
 
 O diagrama mostra a arquitetura planejada. No modo independente, o mesmo servidor reúne a gestão e a execução das cargas. No cluster, o Manager se comunica com os nós de computação por gRPC com autenticação mútua. A console web, a CLI e o provedor Terraform oferecem formas de administrar a mesma infraestrutura.
 
-## Quatro produtos integrados
+## Três appliances sobre o OpenVCP OS
 
 | Produto | Objetivo |
 | --- | --- |
 | **OpenVCP** | Operar máquinas virtuais, contêineres de sistema, redes e armazenamento em um appliance Alpine Linux. |
-| **OpenVCP CLI** | Terminal interno dos appliances OpenVCP e OpenVCP Backup. No OpenVCP, use `ovc mc` para máquinas e `ovc ct` para contêineres. |
 | **OpenVCP Backup** | Proteger e restaurar cargas em um appliance independente, com políticas definidas no Manager. |
 | **OpenVCP Observability** | Reunir métricas, logs, traces e alertas do Manager e dos nós em um appliance dedicado. |
 
+A **ovc** é a CLI interna do OpenVCP e do OpenVCP Backup. O perfil Observability e a interface de terminal VCPUI estão no roadmap. O provedor Terraform opera em estações externas.
+
+### Infraestrutura hiperconvergente
+
+A [arquitetura HCI planejada](https://github.com/OpenVCP/.github/blob/main/ROADMAP.md#6-openvcp-hci--infraestrutura-hiperconvergente) integra armazenamento distribuído (SDS) e redes definidas por software (SDN) ao OpenVCP. A camada de armazenamento também servirá ao Backup, com domínio de recuperação independente. O plano começa pela descoberta de discos e interfaces locais e avança para Ceph e redes distribuídas com Open vSwitch e OVN.
+
 ## Primeiro marco
 
-Estamos validando o **appliance OpenVCP em um único servidor**. O appliance já inicia em memória com o kernel 6.18.68-openvcp com aceleração KVM confirmada no servidor de laboratório. Também validamos o boot de uma segunda instância dentro do appliance e a execução de um contêiner LXC não privilegiado. A instalação persistente e a integração dessas operações ao plano de controle seguem em desenvolvimento.
+Estamos validando o **appliance OpenVCP em um único servidor**. O appliance já inicia em memória com o kernel 6.18.68-openvcp com aceleração KVM confirmada no servidor de laboratório. Também validamos o boot de uma segunda instância dentro do appliance e a execução de um contêiner LXC não privilegiado. O instalador de laboratório gera uma imagem UEFI persistente. Validamos dois boots com a mesma conta administrativa e identidade do nó. A integração das operações de carga ao plano de controle segue em desenvolvimento.

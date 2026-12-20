@@ -45,9 +45,11 @@ Coletar telemetria via OpenTelemetry e integrar VictoriaMetrics, Loki, Tempo e G
 
 ## 6. OpenVCP HCI — infraestrutura hiperconvergente
 
-**Planejado.** O OpenVCP reúne computação, armazenamento definido por software (OpenVCP SDS) e redes definidas por software (OpenVCP SDN) no mesmo appliance. O operador usará a console web, a API e a CLI interna `ovc`. SDS e SDN são subsistemas nativos. A implantação continua com três produtos independentes sobre OpenVCP OS e OpenVCP Kernel, Linux LTS personalizado para x86_64.
+**Em desenvolvimento.** O projeto reúne computação, armazenamento definido por software (OpenVCP SDS) e redes definidas por software (OpenVCP SDN) no mesmo appliance. O operador usará a console web, a API e a CLI interna `ovc`. SDS e SDN são subsistemas nativos. A implantação continua com três produtos independentes sobre OpenVCP OS e OpenVCP Kernel, Linux LTS personalizado para x86_64.
 
 As tabelas especificam o escopo pretendido. Os comandos são contratos de desenvolvimento. A disponibilidade depende de implementação, compatibilidade no Alpine, autorização e testes em cada perfil.
+
+- [x] Consultar o inventário local pelo console instalado. A [validação de dois boots UEFI](https://github.com/OpenVCP/openvcp/actions/runs/50667296174) conferiu `ovc st disk list`, `ovc st disk info vda`, `ovc net interface list` e `ovc net interface info lo`. Use o nome local retornado por list. Essas consultas são de leitura e não determinam se o dispositivo está livre para reutilização.
 
 ### 6.1. OpenVCP SDS e Ceph
 
