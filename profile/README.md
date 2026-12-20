@@ -6,17 +6,23 @@
 
 Criado por [Ranlens Denck](https://github.com/rsdenck), o OpenVCP reúne máquinas virtuais e contêineres de sistema em uma plataforma pensada para rodar no seu próprio servidor. Queremos que você consiga instalar um único appliance, operar pelo terminal ou pela interface web e adicionar novos servidores à medida que a infraestrutura crescer.
 
-## Um projeto, quatro frentes
+## Arquitetura da plataforma
 
-| Projeto | O que estamos construindo |
+![Arquitetura proposta do OpenVCP. Console, CLI e Terraform acessam o plano de controle, que coordena os nós de computação e integra backup e observabilidade.](https://raw.githubusercontent.com/OpenVCP/.github/main/profile/assets/arq-openvcp.png)
+
+[Ver diagrama em tamanho original](https://raw.githubusercontent.com/OpenVCP/.github/main/profile/assets/arq-openvcp.png) · [Consultar o roadmap](https://github.com/OpenVCP/.github/blob/main/ROADMAP.md)
+
+O diagrama mostra a arquitetura planejada. No modo independente, o mesmo servidor reúne a gestão e a execução das cargas. No cluster, o Manager se comunica com os nós de computação por gRPC com autenticação mútua. A console web, a CLI e o provedor Terraform oferecem formas de administrar a mesma infraestrutura.
+
+## Quatro produtos integrados
+
+| Produto | Objetivo |
 | --- | --- |
-| **Openvcp** | Appliance baseado em Alpine Linux, com painel web, plano de controle em Go e motor de virtualização em Rust. |
-| **`ovc`** | CLI nativa do Openvcp. O comando `ovc health` consulta a saúde do serviço. |
-| **OpenVCP Provider** | Integração com Terraform para definir infraestrutura em código. Em fase inicial. |
-| **OpenVCP Backup** | Plataforma de proteção de dados para planejar cópias e recuperar cargas de trabalho. Em desenvolvimento. |
+| **OpenVCP** | Operar máquinas virtuais, contêineres de sistema, redes e armazenamento em um appliance Alpine Linux. |
+| **OpenVCP CLI** | Administrar a plataforma pelo terminal com `ovc` e automatizar tarefas. |
+| **OpenVCP Backup** | Proteger e restaurar cargas em um appliance independente, com políticas definidas no Manager. |
+| **OpenVCP Observability** | Reunir métricas, logs, traces e alertas do Manager e dos nós em um appliance dedicado. |
 
-## Do primeiro boot ao primeiro cluster
+## Primeiro marco
 
-O primeiro marco é operar um servidor independente, com métricas reais e ações auditáveis. Depois, queremos que a mesma experiência acompanhe a expansão para vários nós, com comunicação autenticada e distribuição de cargas.
-
-**Em desenvolvimento** · Os repositórios de implementação ainda são privados. Acompanhe esta organização para saber quando o código e as imagens de instalação estiverem disponíveis publicamente.
+Estamos validando o **appliance OpenVCP em um único servidor**. O ambiente de laboratório já inicia em memória. A instalação persistente e o ciclo de vida das cargas em hardware com virtualização ainda estão em desenvolvimento.
