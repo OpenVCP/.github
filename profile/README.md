@@ -1,34 +1,84 @@
 ![OpenVCP: Open Virtual Compute Platform, feito no Brasil](https://raw.githubusercontent.com/OpenVCP/.github/main/profile/assets/openvcp.png)
 
-# Virtualização brasileira para quem opera a própria infraestrutura
+# OpenVCP
 
-**Nossa ambição é construir o primeiro virtualizador 100% brasileiro.** Para nós, isso significa desenvolver no Brasil a arquitetura, o código de gestão e a experiência de operação. A base é o ecossistema internacional de software livre, a começar pelo Linux.
+## Virtualização brasileira para quem opera a própria infraestrutura
 
-Criado por [Ranlens Denck](https://github.com/rsdenck), o OpenVCP reúne máquinas virtuais e contêineres de sistema em uma plataforma pensada para rodar no seu próprio servidor. Queremos que você consiga instalar um único appliance, operar pelo terminal ou pela interface web e adicionar novos servidores à medida que a infraestrutura crescer.
+O OpenVCP é um projeto brasileiro de infraestrutura aberta para virtualização e operação de workloads em servidores próprios. A meta é construir uma plataforma independente para máquinas virtuais e contêineres de sistema, com um sistema operacional appliance baseado em Alpine Linux.
 
-## Arquitetura da plataforma
+Criado por [Ranlens Denck](https://github.com/rsdenck), o projeto está em desenvolvimento. Esta página distingue o que já existe no código do que continua sendo objetivo de roadmap. Os nomes de componentes e funcionalidades planejadas não significam que estejam prontos para produção.
 
-![Arquitetura proposta do OpenVCP. Console, CLI e Terraform acessam o plano de controle, que coordena os nós de computação e integra backup e observabilidade.](https://raw.githubusercontent.com/OpenVCP/.github/main/profile/assets/arq-openvcp.png)
+## Ecossistema
 
-[Ver diagrama em tamanho original](https://raw.githubusercontent.com/OpenVCP/.github/main/profile/assets/arq-openvcp.png) · [Consultar o roadmap](https://github.com/OpenVCP/.github/blob/main/ROADMAP.md)
+| Projeto | Responsabilidade | Repositório |
+| --- | --- | --- |
+| **OpenVCP** | Appliance de computação, máquinas virtuais, contêineres de sistema, armazenamento e rede para workloads. | [OpenVCP/openvcp](https://github.com/OpenVCP/openvcp) |
+| **OVC** | CLI administrativa nativa compartilhada pelos appliances OpenVCP. | [OpenVCP/ovc](https://github.com/OpenVCP/ovc) |
+| **OVSH** | Shell administrativo e experiência de terminal em Rust para os appliances. | [OpenVCP/ovsh](https://github.com/OpenVCP/ovsh) |
+| **OpenVNP** | Appliance planejado para SDN, conectividade e políticas de rede. | [OpenVCP/openvnp](https://github.com/OpenVCP/openvnp) |
+| **OpenCCP** | Appliance planejado para cloud, multi-tenancy e virtual datacenters. | [OpenVCP/openccp](https://github.com/OpenVCP/openccp) |
+| **OpenDPP** | Plataforma planejada de proteção de dados, backup e disaster recovery. | [OpenVCP/opendpp](https://github.com/OpenVCP/opendpp) |
+| **Terraform Provider** | Integração de infraestrutura como código para OpenVCP. | [OpenVCP/provider-openvcp](https://github.com/OpenVCP/provider-openvcp) |
+| **OpenVCP Crypto** | Componentes criptográficos e contratos de segurança do ecossistema. | [OpenVCP/openvcp-crypto](https://github.com/OpenVCP/openvcp-crypto) |
 
-O diagrama mostra a arquitetura planejada. No modo independente, o mesmo servidor reúne a gestão e a execução das cargas. No cluster, o Manager se comunica com os nós de computação por gRPC com autenticação mútua. A console web, a CLI e o provedor Terraform oferecem formas de administrar a mesma infraestrutura.
+Os appliances têm como direção arquitetural Alpine Linux, OpenRC e OVC. Cada repositório mantém seu próprio escopo, ciclo de desenvolvimento e critérios de prontidão. O OpenVCP deverá operar como nó independente; OpenDPP, OpenVNP e OpenCCP serão produtos separados que poderão integrar-se por contratos documentados.
 
-## Quatro appliances sobre o OpenVCP OS
+## Arquitetura
 
-| Produto | Objetivo |
+![Arquitetura proposta do OpenVCP. A console, a CLI e as integrações de automação acessam os serviços de gestão, que coordenam os nós e os serviços do ecossistema.](https://raw.githubusercontent.com/OpenVCP/.github/main/profile/assets/arq-openvcp.png)
+
+[Abrir o diagrama em tamanho original](https://raw.githubusercontent.com/OpenVCP/.github/main/profile/assets/arq-openvcp.png) · [Consultar o roadmap da organização](https://github.com/OpenVCP/.github/blob/main/ROADMAP.md)
+
+O diagrama representa a direção arquitetural. A arquitetura final, a disponibilidade de cada integração e o nível de suporte devem ser conferidos nos repositórios e na documentação de cada componente. Não há promessa de alta disponibilidade ou failover automático sem testes de cluster que comprovem esses comportamentos.
+
+## OpenVCP OS
+
+O OpenVCP OS está sendo desenvolvido como appliance baseado em Alpine Linux para arquitetura x86_64. A distribuição pretende reunir kernel, serviços OpenRC, OVC, OVSH, interface web e os componentes de computação necessários.
+
+O trabalho inclui boot UEFI, ambiente gráfico de instalação, configuração de rede e armazenamento, bootstrap seguro e geração de imagens para laboratório. A instalação persistente, suporte amplo a hardware, recuperação, atualização e experiência gráfica ainda precisam de homologação reproduzível antes de serem anunciados como prontos.
+
+Uma imagem gerada ou um boot até o GRUB, isoladamente, não comprova a instalação funcional. O critério esperado é instalar em disco vazio, reiniciar sem mídia de instalação, preservar a configuração e validar os serviços e a recuperação.
+
+## Tecnologias e direção de desenvolvimento
+
+| Área | Direção |
 | --- | --- |
-| **OpenVCP** | Operar máquinas virtuais, contêineres de sistema, redes e armazenamento em um appliance Alpine Linux. |
-| **OpenVCP Backup** | Proteger e restaurar cargas em um appliance independente, com políticas definidas no Manager. |
-| **OpenVCP Observability** | Reunir métricas, logs, traces e alertas do Manager e dos nós em um appliance dedicado. |
-| **OpenCCP** | Oferecer cloud, multi-tenancy e recursos (IaaS) como appliance dedicado, consumindo a computação do OpenVCP. |
+| Sistema operacional | Alpine Linux, musl, APK e OpenRC |
+| Control plane | Go |
+| Engine de computação | Rust |
+| Interface web | React e TypeScript |
+| Shell do appliance | OVSH em Rust |
+| CLI administrativa | OVC |
+| Máquinas virtuais | KVM e QEMU |
+| Contêineres de sistema | liblxc e recursos do kernel Linux |
+| Persistência | PostgreSQL |
+| Interfaces | REST/OpenAPI e gRPC/Protocol Buffers, conforme os contratos implementados |
 
-A **ovc** é a CLI interna do OpenVCP e do OpenVCP Backup. O perfil Observability, o [OpenCCP](https://github.com/OpenVCP/openccp) e a interface de terminal VCPUI estão no roadmap. O provedor Terraform opera em estações externas.
+Esta é a direção técnica do ecossistema. Consulte cada repositório para identificar a implementação e a compatibilidade realmente disponíveis em cada revisão.
 
-### Infraestrutura hiperconvergente
+## Princípios
 
-A [arquitetura HCI planejada](https://github.com/OpenVCP/.github/blob/main/ROADMAP.md#6-openvcp-hci-infraestrutura-hiperconvergente) integra armazenamento distribuído (SDS) e redes definidas por software (SDN) ao OpenVCP. A camada de armazenamento também servirá ao Backup, com domínio de recuperação independente. O plano começa pela descoberta de discos e interfaces locais e avança para Ceph e redes distribuídas com Open vSwitch e OVN.
+- Código aberto e desenvolvimento público.
+- Operação local e controle dos próprios dados.
+- Segurança por padrão, privilégio mínimo e auditoria.
+- APIs documentadas e compatibilidade tratada explicitamente.
+- Dados de infraestrutura reais nas interfaces de produção.
+- Recursos anunciados somente quando implementados e testados.
+- Componentes modulares antes de criar serviços distribuídos sem necessidade comprovada.
+- Compatibilidade com Alpine Linux e musl considerada desde o desenvolvimento.
 
-## Primeiro marco
+## Como acompanhar e contribuir
 
-Estamos validando o **appliance OpenVCP em um único servidor**. O appliance já inicia em memória com o kernel 6.18.68-openvcp com aceleração KVM confirmada no servidor de laboratório. Também validamos o boot de uma segunda instância dentro do appliance e a execução de um contêiner LXC não privilegiado. O instalador de laboratório gera uma imagem UEFI persistente. Validamos dois boots com a mesma conta administrativa e identidade do nó. A integração das operações de carga ao plano de controle segue em desenvolvimento.
+1. Leia o README, o roadmap e as instruções de contribuição do repositório escolhido.
+2. Confira issues, pull requests e workflows antes de iniciar uma alteração.
+3. Reproduza os testes documentados no ambiente indicado pelo projeto.
+4. Descreva limitações, logs e passos de reprodução junto com a contribuição.
+5. Não inclua segredos, chaves privadas, tokens ou dados de infraestrutura nos commits.
+
+Comece pelo [repositório OpenVCP](https://github.com/OpenVCP/openvcp), consulte os [repositórios da organização](https://github.com/orgs/OpenVCP/repositories) ou veja o [roadmap institucional](https://github.com/OpenVCP/.github/blob/main/ROADMAP.md).
+
+## Identidade
+
+OpenVCP significa **Open Virtual Compute Platform**. O projeto é criado no Brasil e se apoia em software livre mantido por comunidades internacionais. A expressão “feito no Brasil” identifica a origem e a iniciativa do projeto, sem sugerir que todas as dependências tenham origem brasileira.
+
+**OpenVCP: infraestrutura aberta, feita no Brasil.**
